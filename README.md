@@ -100,6 +100,7 @@ The starting point was the academy's Week 5 package: a browser, one ASP.NET Core
 | **Request visibility** | Access logs and action spans in Loki; Grafana totals, traffic graphs, p95 latency, HTTP-status bars and request-id panels. General service stdout remains available through kubectl logs. | [Observability](OBSERVABILITY.md) |
 | **Reviewed delivery** | Multi-architecture images in GHCR, pinned by digest. Image Updater writes a branch; an owner-reviewed PR reaches main before Argo deploys. Rollback retains the database. | [Delivery](ARCHITECTURE.md#67-release-and-rollback-with-gitops) |
 | **Maintained platform images** | Patched NGINX, Fluent Bit, Grafana and Image Updater builds retain HIGH/CRITICAL scan gates. New builds need fresh scans and runtime checks. | [Image recipes](https://github.com/islandawolfe-02/Golden-Fleece-GitOps/tree/main/images) |
+| **Dependency upkeep** | Weekly Dependabot update PRs for the configured package ecosystems. CI and owner review remain part of accepting each update. | [Update scope](#dependency-updates) |
 | **Accessible play** | Keyboard controls, live regions, reduced-motion support and axe checks in Chromium, Firefox and WebKit. Recorded checks are not a complete WCAG conformance audit. | [Test coverage](TESTING.md) |
 
 ## The three repositories
@@ -111,6 +112,18 @@ The starting point was the academy's Week 5 package: a browser, one ASP.NET Core
 | **[GitOps →](https://github.com/islandawolfe-02/Golden-Fleece-GitOps)** | Desired state, network policies, runbooks and maintained platform-image recipes. | Kubernetes · Kustomize · Argo CD |
 
 CI badges above track each implementation repository's main-branch workflow. The stack badges describe the documented snapshot; release versions, tested commits and dated evidence are in **[Project status](PROJECT-STATUS.md)**.
+
+## Dependency updates
+
+Dependabot is configured to propose **weekly version updates** in the three implementation repositories:
+
+| Repository | Configured scope |
+|---|---|
+| [Quest Web](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Web/blob/main/.github/dependabot.yml) | npm packages, GitHub Actions and container bases in `/harbour`. |
+| [Quest Services](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/blob/main/.github/dependabot.yml) | NuGet, GitHub Actions and container bases for game-api, session-store, hint, model and collector. |
+| [GitOps](https://github.com/islandawolfe-02/Golden-Fleece-GitOps/blob/main/.github/dependabot.yml) | GitHub Actions only. |
+
+Update PRs must pass the relevant checks and be reviewed. This configuration does not automatically update Kubernetes image pins or maintain the patched platform images; those follow separate build, scan and reviewed-promotion steps. Version-update configuration is also separate from vulnerability scanning and Dependabot security-alert settings.
 
 ## System at a glance
 
