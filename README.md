@@ -1,116 +1,174 @@
-# Golden Fleece Quest
+<h1 align="center">Golden Fleece Quest</h1>
 
-A myth-themed sea-chart puzzle game, built as a small system of microservices and delivered with GitOps to a local Kubernetes cluster.
+<p align="center">
+  <strong>A myth-themed puzzle game, from browser to Kubernetes.</strong><br>
+  Server-authoritative gameplay · Encrypted requests · Observable services · Reviewed GitOps delivery
+</p>
 
-![Golden Fleece Quest title screen](screenshots/title-screen.png)
+<p align="center">
+  <img src="assets/quest-banner.svg" alt="Sail the Argo. Find the Golden Fleece. A Greek galley on a navy sea." width="1200">
+</p>
 
-This repository is the documentation and showcase entry point for the project. The application and deployment code live in three repositories, linked [below](#the-three-repositories). See [PROJECT-STATUS.md](PROJECT-STATUS.md) for the dated release map and verification evidence.
+<p align="center">
+  <a href="https://github.com/islandawolfe-02/Golden-Fleece-Quest-Web/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/islandawolfe-02/Golden-Fleece-Quest-Web/publish.yml?branch=main&amp;event=push&amp;label=Frontend%20CI&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=0B1B33" alt="Frontend main CI status"></a>
+  <a href="https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/islandawolfe-02/Golden-Fleece-Quest-Services/publish.yml?branch=main&amp;event=push&amp;label=Backend%20CI&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=0B1B33" alt="Backend main CI status"></a>
+  <a href="https://github.com/islandawolfe-02/Golden-Fleece-GitOps/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/islandawolfe-02/Golden-Fleece-GitOps/validate.yml?branch=main&amp;event=push&amp;label=GitOps%20CI&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=0B1B33" alt="GitOps main CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-E6B530?labelColor=0B1B33" alt="License: Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="TECH-STACK.md#frontend"><img src="https://img.shields.io/badge/React-19.3.1-61DAFB?logo=react&amp;logoColor=white&amp;labelColor=0B1B33" alt="React 19.3.1"></a>
+  <a href="TECH-STACK.md#frontend"><img src="https://img.shields.io/badge/TypeScript-6.0.3-3178C6?logo=typescript&amp;logoColor=white&amp;labelColor=0B1B33" alt="TypeScript 6.0.3"></a>
+  <a href="TECH-STACK.md#backend-services"><img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&amp;logoColor=white&amp;labelColor=0B1B33" alt=".NET 10"></a>
+  <a href="TECH-STACK.md#platform"><img src="https://img.shields.io/badge/Kubernetes-Minikube-326CE5?logo=kubernetes&amp;logoColor=white&amp;labelColor=0B1B33" alt="Kubernetes deployment on Minikube"></a>
+</p>
+
+<p align="center">
+  <a href="#the-story">The game</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#the-three-repositories">Repositories</a> ·
+  <a href="#system-at-a-glance">Architecture</a> ·
+  <a href="#local-access">Local access</a> ·
+  <a href="#read-more">Documentation</a>
+</p>
+
+---
+
+A software engineering academy capstone that extends a working treasure-hunt game into a small system of microservices. This repository is its documentation and showcase entry point; the implementation lives in [three repositories](#the-three-repositories).
+
+| The chart | The objective | The backend | The deployment |
+|:---:|:---:|:---:|:---:|
+| **7 × 7** fog-covered sea | **3 treasures** and the lighthouse | **5 services**, each with one job | **Local Minikube**, managed through Git |
 
 ## The story
 
-Jason and the Argonauts sail the Argo to win the Golden Fleece. In this game you steer the Argo across a fog-covered sea chart from the harbour (start, top-left) to the lighthouse (exit, bottom-right).
+Jason and the Argonauts sail the Argo to win the Golden Fleece. You steer the ship from the harbour in the top-left corner to the lighthouse in the bottom-right, uncovering a sea chart as you explore.
 
-- The chart is a 7x7 board. You see only what you have sailed near.
-- Three treasures are hidden on it: the Golden Fleece, the Dragon's Tooth and Medea's Charm. Each is worth 10 points; collect all three and reach the lighthouse to win with 30 points.
-- You have a limited number of "days of provisions". That is the move budget: the shortest route that collects all three treasures and reaches the lighthouse, plus 10 spare moves, and never fewer than 30.
-- Ten rocks are placed at random on every new voyage, and every board is checked to be winnable before you sail it.
-- Sailing into a rock, or off the edge of the known world, wrecks the Argo and the voyage is lost.
-- The seer is a hint service backed by a simulated AI model. It can suggest a direction. It never changes the game.
-- Every visit opens the title screen. **Play** starts a new voyage; **Resume voyage** restores the saved voyage when this browser has a session pointer. Starting a new voyage keeps the previous session on the server.
+- **Find all three treasures.** The Golden Fleece, the Dragon's Tooth and Medea's Charm are worth 10 points each. Collect them and reach the lighthouse to win with 30 points.
+- **Watch your provisions.** Your move budget is the shortest route through every treasure to the exit, plus 10 spare moves, with a minimum of 30.
+- **Avoid the rocks.** Ten rocks are placed at random. Sailing into a rock or off the chart wrecks the Argo; each generated board is checked to be winnable.
+- **Ask the seer.** A simulated AI provider suggests a direction. The server validates its advice, and a hint never changes game state.
+- **Return to your voyage.** Every visit opens the title. Play starts a new voyage; Resume voyage restores a saved one when this browser has its session pointer. Starting again keeps the previous session on the server.
+
+The fixed **3 × 3 reference board** remains available for repeatable checks: East, East, South, South wins with score 10.
 
 ## Screenshots
 
-| | |
-|---|---|
-| ![The 7x7 sea chart at the start](screenshots/voyage-7x7.png) | ![Asking the seer](screenshots/ask-the-seer.png) |
-| The 7x7 sea chart at the start: fog of war, the Argo in the harbour, compass controls, the seer, provisions and the treasure list. | Asking the seer: the server-validated hint. |
-| ![A won voyage](screenshots/voyage-won.png) | ![A wrecked voyage](screenshots/voyage-wrecked.png) |
-| A won voyage: all three treasures, score 30, the lighthouse lights up. | A wreck: sailing off the edge ends the voyage. |
-| ![A refused move on the reference board](screenshots/refused-move-reference-board.png) | ![The ship's papers drawer](screenshots/ships-papers-drawer.png) |
-| The 3x3 reference board: a blocked move is refused with its error code and request id, and nothing changes. | The ship's papers drawer: resume a voyage by session id, the ship's log, and rehearsal tools for failure drills. |
-| ![The game on a 320px phone screen](screenshots/mobile-7x7.png) | |
-| Works on a 320px-wide phone screen. | |
+| The sea chart | Ask the seer |
+|:---:|:---:|
+| ![The 7x7 sea chart with the Argo, fog of war and compass controls](screenshots/voyage-7x7.png) | ![A server-validated hint from the seer](screenshots/ask-the-seer.png) |
+| A fresh voyage, with provisions and three hidden treasures. | Advice from the model, validated against the stored game. |
 
-## Why this project exists
+<details>
+<summary><strong>More game screens</strong> — title, victory, wreck, refused move and saved sessions</summary>
 
-This is a software engineering academy capstone. The starting point was the academy's Week 5 package: a small, working treasure-hunt game in which a browser calls one ASP.NET Core API, the API runs the C# game rules and saves to SQLite, and a simulated AI server offers hints. It runs as a few local processes on one machine.
+<br>
 
-The capstone question was: what does it take to run a game like this the way a production system is run? The project had to prove that the system:
+| A won voyage | A wrecked voyage |
+|:---:|:---:|
+| ![A won voyage with all three treasures and score 30](screenshots/voyage-won.png) | ![A lost voyage after sailing off the edge](screenshots/voyage-wrecked.png) |
 
-- keeps working when a dependency is slow or down, and says so clearly instead of crashing;
-- never loses a move or applies it twice, even with retries, double-clicks or two open tabs;
-- lets any failed request be followed by its id from the browser to the logs;
-- is protected in layers, so one broken defence is not a breach;
-- is deployed only from Git, with a reviewed promotion step and a rollback that never touches player data;
-- still feels like a polished, accessible game.
+| A refused reference-board move | Ship's papers |
+|:---:|:---:|
+| ![A refused move with its error code and request id](screenshots/refused-move-reference-board.png) | ![Ship's papers with saved-session loading, the log and rehearsal tools](screenshots/ships-papers-drawer.png) |
 
-How it does that:
+![The title screen and Play button](screenshots/title-screen.png)
 
-- **Five backend services, each with one job.** Three C# services run the game: `game-api` (the public API and rules), `session-store` (the only owner of the database) and `hint` (checks the AI's advice). A Node.js `model` plays the external AI provider, and a Python `collector` receives the action spans.
-- **Resilience.** Timeouts, retries and circuit breakers; optimistic concurrency with `ETag` and `If-Match`; `Idempotency-Key` replay for repeated requests; graceful 503 responses when a dependency is down.
-- **Defence in depth.** TLS at an NGINX edge, rate and size limits at the edge and again in each service, request ids end to end, default-deny network policies, an egress gateway as the only way out, and application-layer encryption of request and response bodies.
-- **Observability.** NGINX access logs and action spans in Loki, with Grafana request totals, traffic graphs, p95 response times, HTTP-status bars and request-id log panels. General service stdout logs are available through `kubectl logs`.
-- **GitOps delivery.** CI builds, scans and publishes images to GHCR. Image Updater writes release digests to the `image-updates` branch; the owner opens and reviews a pull request, and Argo CD deploys after its merge to `main`. Rollback follows the same review path using a known-good image digest and retains the database.
-- **The server is the only judge of game state.** The browser asks; the server decides.
+</details>
 
-The frontend also aims for accessible play: myth-themed art, motion that respects reduced-motion settings, keyboard controls and automated accessibility checks. Tested coverage is described in [TESTING.md](TESTING.md); this is not a claim of a complete WCAG 2.2 AA conformance audit.
+<details>
+<summary><strong>Narrow layout</strong> — the 7 × 7 board at 320 px</summary>
+
+<p align="center">
+  <img src="screenshots/mobile-7x7.png" alt="The game layout at 320 pixels wide" width="240">
+</p>
+
+This shows responsive layout coverage. The supported demonstration is still the local, loopback-only deployment.
+
+</details>
+
+## Engineering highlights
+
+The starting point was the academy's Week 5 package: a browser, one ASP.NET Core API with SQLite, and a simulated hint model. The capstone adds explicit service boundaries, failure handling, layered controls and reviewed delivery while keeping the server as the only judge of game state.
+
+| Concern | How the system handles it | Read more |
+|---|---|---|
+| **Predictable rules** | Pure C# rules have no files, network, clock or randomness. A separate seeded generator checks solvability, with property tests over 1,000 seeds. | [Design](ARCHITECTURE.md#8-board-generation) |
+| **Move integrity** | Server-authoritative state, version checks with ETag / If-Match, and Idempotency-Key replay prevent lost updates and duplicate moves within the recorded contract. | [Move safety](ADR.md#adr-0007-move-safety-with-a-session-version-and-an-idempotency-key) |
+| **Graceful failure** | Bounded timeouts, selected retries and circuit breakers; deterministic hint fallback and clear store-unavailable responses. | [Resilience](ADR.md#resilience-features) |
+| **Layered security** | TLS, encrypted game bodies, rate/size limits, hardened workloads and default-deny policies enforcing the hint-to-model route. The simulated model runs inside the cluster. | [Security](SECURITY.md) |
+| **Request visibility** | Access logs and action spans in Loki; Grafana totals, traffic graphs, p95 latency, HTTP-status bars and request-id panels. General service stdout remains available through kubectl logs. | [Observability](OBSERVABILITY.md) |
+| **Reviewed delivery** | Multi-architecture images in GHCR, pinned by digest. Image Updater writes a branch; an owner-reviewed PR reaches main before Argo deploys. Rollback retains the database. | [Delivery](ARCHITECTURE.md#67-release-and-rollback-with-gitops) |
+| **Maintained platform images** | Patched NGINX, Fluent Bit, Grafana and Image Updater builds retain HIGH/CRITICAL scan gates. New builds need fresh scans and runtime checks. | [Image recipes](https://github.com/islandawolfe-02/Golden-Fleece-GitOps/tree/main/images) |
+| **Accessible play** | Keyboard controls, live regions, reduced-motion support and axe checks in Chromium, Firefox and WebKit. Recorded checks are not a complete WCAG conformance audit. | [Test coverage](TESTING.md) |
 
 ## The three repositories
 
-| Repository | What it holds | Main tech |
+| Repository | Responsibility | Main technologies |
 |---|---|---|
-| [Golden-Fleece-Quest-Web](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Web) | The game in the browser, and the `harbour` NGINX edge image (HTTPS, static files, `/api` routing). | React, TypeScript, NGINX |
-| [Golden-Fleece-Quest-Services](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services) | The three C# services, the simulated model and the span collector. | C# on .NET 10, ASP.NET Core, SQLite, Node.js, Python |
-| [Golden-Fleece-GitOps](https://github.com/islandawolfe-02/Golden-Fleece-GitOps) | Kustomize and Argo CD desired state, network policies, runbooks and patched platform-image recipes. | Kustomize, Argo CD, Kubernetes (minikube) |
+| **[Quest Web →](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Web)** | The browser game and Harbour edge: static files, HTTPS and API routing. | React · TypeScript · NGINX |
+| **[Quest Services →](https://github.com/islandawolfe-02/Golden-Fleece-Quest-Services)** | Three C# services, the simulated model and the action-span collector. | .NET 10 · SQLite · Node.js · Python |
+| **[GitOps →](https://github.com/islandawolfe-02/Golden-Fleece-GitOps)** | Desired state, network policies, runbooks and maintained platform-image recipes. | Kubernetes · Kustomize · Argo CD |
+
+CI badges above track each implementation repository's main-branch workflow. The stack badges describe the documented snapshot; release versions, tested commits and dated evidence are in **[Project status](PROJECT-STATUS.md)**.
 
 ## System at a glance
 
 ```mermaid
-flowchart LR
-    B[Browser] -->|HTTPS| H[harbour<br/>NGINX edge]
-    H --> G[game-api]
+flowchart TB
+    B[Browser] -->|HTTPS| H[Harbour · NGINX edge]
+    H -->|Encrypted game bodies| G[game-api]
     G --> S[session-store]
-    S --> DB[(SQLite)]
+    S --> DB[(SQLite · persistent volume)]
     G --> I[hint]
-    I --> E[egress gateway<br/>NGINX]
-    E --> M[simulated<br/>model]
-    G -. action spans .-> C[collector]
+    I --> E[NGINX egress gateway]
+    E --> M[Simulated model]
+    G -. Action spans .-> C[collector]
     C -.-> L[Loki]
-    H -. access log .-> FH[Fluent Bit sidecar]
-    E -. audit log .-> FE[Fluent Bit sidecar]
-    FH -.-> L
-    FE -.-> L
-    GR[Grafana] --> L
+    H -. Access log .-> F[Fluent Bit sidecars]
+    E -. Audit log .-> F
+    F -.-> L
+    GR[Grafana] -->|Queries| L
 ```
 
-## How a move flows
+<details>
+<summary><strong>Follow one move from browser to storage</strong></summary>
 
-The browser encrypts the move body and sends it over HTTPS to the harbour edge, which applies rate and size limits and forwards it. `game-api` decrypts the body and applies the pure C# rules to the session's stored state. It saves the result through `session-store` with the version check (`If-Match`), so a stale or repeated request cannot corrupt the game. It then encrypts the reply. Every response carries a request id, so a failed move can be followed from the browser through the logs in Grafana.
+The browser encrypts the move and sends it over HTTPS to Harbour. The edge applies rate and size limits and forwards it. Game-api decrypts the body, loads the stored session and applies the pure C# rules. Session-store saves the result and its version/idempotency data in one transaction, then game-api encrypts the reply. The request id correlates the response, access record, action span and service stdout.
 
-## Highlights
+A stale version is refused; a retained idempotency key can recover the first answer after a lost response. The browser's view is never the source of truth.
 
-- **Simple, predictable rules.** The game rules are plain C# that never touch files, the network or randomness, so the same move always gives the same result and every rule is easy to test. Random boards come from a separate generator.
-- **Every board is winnable.** A breadth-first reachability check with bounded retries guards each new board, and a property test covers 1,000 seeds.
-- **Server-authoritative state.** The seer reads the server's stored state, not the browser's, and its advice never alters the game.
-- **Safe retries.** `ETag` and `If-Match` stop lost updates; `Idempotency-Key` replays the original response for a repeated request.
-- **Graceful failure.** Timeouts, retries and circuit breakers keep one slow dependency from taking the game down; a down store gives a clear 503 with a request id.
-- **Request id end to end.** Trace a failed action from the response, to the service's log line, to its action span and the edge log in Grafana.
-- **Network lockdown.** Default-deny network policies enforce the hint-to-model path through the egress gateway. The simulated model runs inside the cluster in `gf-external`; DNS and observability flows are allowed separately.
-- **Encrypted bodies on top of TLS.** The browser and `game-api` derive a separate request key and response key from a fresh handshake; the cipher is checked against a published known-answer test vector so both halves interoperate.
-- **GitOps with promotion control.** Images are pinned by digest, promoted through a reviewed pull request, and rolled back by re-pointing a release tag, with the database untouched.
-- **Accessible play.** Keyboard controls, live regions and reduced-motion support, tested with axe and browser interaction checks.
-- **Maintained platform images.** Patched NGINX, Fluent Bit, Grafana and Image Updater builds retain HIGH/CRITICAL vulnerability gates; each new build needs a fresh scan and runtime verification.
+</details>
 
 ## Local access
 
-This is a local Minikube deployment, not a publicly hosted game. From the GitOps checkout, run `bash scripts/play.sh` and open `https://localhost:8443`. The cluster and locally trusted TLS certificate must already be configured; follow the [GitOps bootstrap runbook](https://github.com/islandawolfe-02/Golden-Fleece-GitOps/blob/main/docs/bootstrap.md) for installation. Grafana access and dashboard use are in [OBSERVABILITY.md](OBSERVABILITY.md).
+> [!NOTE]
+> This is a local Minikube deployment. The cluster and locally trusted TLS certificate must already be configured. Start with the [GitOps bootstrap runbook](https://github.com/islandawolfe-02/Golden-Fleece-GitOps/blob/main/docs/bootstrap.md) for installation.
+
+From this repository, with the GitOps checkout beside it:
+
+```bash
+cd ../Golden-Fleece-GitOps
+bash scripts/play.sh
+```
+
+Open **https://localhost:8443**. For the dashboard, follow [Grafana access](OBSERVABILITY.md#6-accessing-the-tools) and open **http://127.0.0.1:3000/d/p5-request-trace**.
 
 ## Read more
 
-- [PROJECT-STATUS.md](PROJECT-STATUS.md): release versions, tested commits and evidence limits.
-- [ARCHITECTURE.md](ARCHITECTURE.md): the system design, service boundaries and deployment layout.
-- [ADR.md](ADR.md): the key decisions, with the options considered and the reasons.
-- [TECH-STACK.md](TECH-STACK.md): the languages, frameworks and packages, and why each was chosen.
-- [SECURITY.md](SECURITY.md): the threat model and the layers of defence.
-- [TESTING.md](TESTING.md): how the rules, services, browser flows and pipeline are tested.
-- [OBSERVABILITY.md](OBSERVABILITY.md): logs, spans, request ids and tracing a failure in Grafana.
+| Document | What you will find |
+|---|---|
+| **[Project status](PROJECT-STATUS.md)** | Release versions, tested commits, dated CI evidence and remaining verification. |
+| **[Architecture](ARCHITECTURE.md)** | Service boundaries, request sequences, persistence and deployment layout. |
+| **[Decisions](ADR.md)** | The alternatives, choices and trade-offs behind the system. |
+| **[Tech stack](TECH-STACK.md)** | Languages, frameworks, tools and version sources. |
+| **[Security](SECURITY.md)** | Trust boundaries, layered controls and accepted limitations. |
+| **[Testing](TESTING.md)** | Rules, services, browser flows, mutation scores and execution commands. |
+| **[Observability](OBSERVABILITY.md)** | Logs, spans, charts and following a failed request id. |
+
+---
+
+<p align="center">
+  <strong>Golden Fleece Quest</strong> · <a href="LICENSE">Apache-2.0</a><br>
+  The browser asks. The server decides. Git records what runs.
+</p>

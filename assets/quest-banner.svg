@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">Sail the Argo. Find the Golden Fleece.</title>
+  <desc id="description">A gold-trimmed Greek galley on a navy sea, using the game's Argo ship artwork and colours.</desc>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0B1B33"/>
+      <stop offset="1" stop-color="#0F3156"/>
+    </linearGradient>
+    <pattern id="chart" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#A9BCCB" stroke-width="0.5" opacity="0.10"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="358" rx="18" fill="url(#sea)" stroke="#E6B530" stroke-opacity="0.45"/>
+  <rect x="1" y="1" width="1198" height="358" rx="18" fill="url(#chart)"/>
+  <path d="M56 40H128" stroke="#E6B530" stroke-width="3"/>
+  <text x="56" y="78" fill="#A9BCCB" font-family="Arial, sans-serif" font-size="14" letter-spacing="3">A SEA-CHART PUZZLE · A SYSTEM YOU CAN TRACE</text>
+  <text x="53" y="151" fill="#EEF2EC" font-family="Georgia, 'Times New Roman', serif" font-size="64">Sail the Argo.</text>
+  <text x="53" y="224" fill="#E6B530" font-family="Georgia, 'Times New Roman', serif" font-size="58">Find the Golden Fleece.</text>
+  <text x="56" y="282" fill="#A9BCCB" font-family="Arial, sans-serif" font-size="20">7 × 7 seas. Three treasures. One voyage.</text>
+  <g fill="none" stroke="#A9BCCB" opacity="0.24">
+    <circle cx="982" cy="174" r="120" stroke-width="1"/>
+    <circle cx="982" cy="174" r="105" stroke-width="1" stroke-dasharray="2 10"/>
+    <path d="M982 43V66M982 282V305M851 174H874M1090 174H1113" stroke-width="2"/>
+  </g>
+  <text x="982" y="32" fill="#A9BCCB" text-anchor="middle" font-family="Georgia, serif" font-size="14">N</text>
+  <g transform="translate(832 84) scale(4.4)">
+    <g stroke="#C9C3B2" stroke-width="1.3" stroke-linecap="round">
+      <path d="M14 28L8 39M23 28L17 39M32 28L26 39M41 28L35 39M50 28L44 39"/>
+    </g>
+    <path d="M5 11C5 11 7 22 12 26H52C57 26 60 22 62 17C61 29 52 34 42 34H18C11 34 6 28 5 11Z" fill="#0B1B33" stroke="#E6B530" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M12 30H50" stroke="#E6B530" stroke-width="0.7"/>
+    <circle cx="54" cy="24" r="2.4" fill="#EEF2EC"/>
+    <circle cx="54.6" cy="24" r="1" fill="#0B1B33"/>
+    <path d="M32 26V3" stroke="#C9C3B2" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M19 6H45L43 21Q32 25 21 21Z" fill="#EEF2EC" stroke="#C9C3B2" stroke-width="0.8"/>
+    <path d="M17 6H47" stroke="#C9C3B2" stroke-width="1.3" stroke-linecap="round"/>
+    <g fill="#E6B530">
+      <ellipse cx="32" cy="14" rx="5.5" ry="3.8"/>
+      <circle cx="27.5" cy="13" r="1.8"/>
+      <circle cx="36.5" cy="13" r="1.8"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#A9BCCB" stroke-width="1.5" opacity="0.3">
+    <path d="M770 310Q800 292 830 310T890 310T950 310T1010 310T1070 310T1130 310"/>
+    <path d="M800 327Q830 309 860 327T920 327T980 327T1040 327T1100 327T1160 327"/>
+  </g>
+</svg>
